@@ -1,0 +1,364 @@
+{
+  "variants": {
+    "kind=iron,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_iron_nub"
+    },
+    "kind=iron,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_iron_nub"
+    },
+    "kind=iron,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_iron_nub"
+    },
+    "kind=iron,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_iron_nub"
+    },
+    "kind=iron,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_iron_partial"
+    },
+    "kind=iron,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_iron_partial"
+    },
+    "kind=iron,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_iron_partial"
+    },
+    "kind=iron,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_iron_partial"
+    },
+    "kind=iron,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_iron_mature"
+    },
+    "kind=iron,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_iron_mature"
+    },
+    "kind=iron,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_iron_mature"
+    },
+    "kind=iron,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_iron_mature"
+    },
+    "kind=copper,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_copper_nub"
+    },
+    "kind=copper,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_copper_nub"
+    },
+    "kind=copper,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_copper_nub"
+    },
+    "kind=copper,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_copper_nub"
+    },
+    "kind=copper,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_copper_partial"
+    },
+    "kind=copper,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_copper_partial"
+    },
+    "kind=copper,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_copper_partial"
+    },
+    "kind=copper,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_copper_partial"
+    },
+    "kind=copper,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_copper_mature"
+    },
+    "kind=copper,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_copper_mature"
+    },
+    "kind=copper,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_copper_mature"
+    },
+    "kind=copper,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_copper_mature"
+    },
+    "kind=redstone,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_redstone_nub"
+    },
+    "kind=redstone,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_redstone_nub"
+    },
+    "kind=redstone,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_redstone_nub"
+    },
+    "kind=redstone,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_redstone_nub"
+    },
+    "kind=redstone,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_redstone_partial"
+    },
+    "kind=redstone,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_redstone_partial"
+    },
+    "kind=redstone,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_redstone_partial"
+    },
+    "kind=redstone,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_redstone_partial"
+    },
+    "kind=redstone,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_redstone_mature"
+    },
+    "kind=redstone,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_redstone_mature"
+    },
+    "kind=redstone,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_redstone_mature"
+    },
+    "kind=redstone,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_redstone_mature"
+    },
+    "kind=lapis,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_lapis_nub"
+    },
+    "kind=lapis,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_lapis_nub"
+    },
+    "kind=lapis,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_lapis_nub"
+    },
+    "kind=lapis,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_lapis_nub"
+    },
+    "kind=lapis,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_lapis_partial"
+    },
+    "kind=lapis,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_lapis_partial"
+    },
+    "kind=lapis,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_lapis_partial"
+    },
+    "kind=lapis,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_lapis_partial"
+    },
+    "kind=lapis,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_lapis_mature"
+    },
+    "kind=lapis,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_lapis_mature"
+    },
+    "kind=lapis,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_lapis_mature"
+    },
+    "kind=lapis,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_lapis_mature"
+    },
+    "kind=diamond,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_diamond_nub"
+    },
+    "kind=diamond,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_diamond_nub"
+    },
+    "kind=diamond,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_diamond_nub"
+    },
+    "kind=diamond,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_diamond_nub"
+    },
+    "kind=diamond,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_diamond_partial"
+    },
+    "kind=diamond,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_diamond_partial"
+    },
+    "kind=diamond,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_diamond_partial"
+    },
+    "kind=diamond,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_diamond_partial"
+    },
+    "kind=diamond,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_diamond_mature"
+    },
+    "kind=diamond,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_diamond_mature"
+    },
+    "kind=diamond,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_diamond_mature"
+    },
+    "kind=diamond,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_diamond_mature"
+    },
+    "kind=emerald,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_emerald_nub"
+    },
+    "kind=emerald,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_emerald_nub"
+    },
+    "kind=emerald,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_emerald_nub"
+    },
+    "kind=emerald,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_emerald_nub"
+    },
+    "kind=emerald,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_emerald_partial"
+    },
+    "kind=emerald,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_emerald_partial"
+    },
+    "kind=emerald,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_emerald_partial"
+    },
+    "kind=emerald,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_emerald_partial"
+    },
+    "kind=emerald,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_emerald_mature"
+    },
+    "kind=emerald,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_emerald_mature"
+    },
+    "kind=emerald,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_emerald_mature"
+    },
+    "kind=emerald,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_emerald_mature"
+    },
+    "kind=rocky,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_rocky_nub"
+    },
+    "kind=rocky,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_rocky_nub"
+    },
+    "kind=rocky,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_rocky_nub"
+    },
+    "kind=rocky,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_rocky_nub"
+    },
+    "kind=rocky,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_rocky_partial"
+    },
+    "kind=rocky,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_rocky_partial"
+    },
+    "kind=rocky,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_rocky_partial"
+    },
+    "kind=rocky,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_rocky_partial"
+    },
+    "kind=rocky,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_rocky_mature"
+    },
+    "kind=rocky,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_rocky_mature"
+    },
+    "kind=rocky,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_rocky_mature"
+    },
+    "kind=rocky,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_rocky_mature"
+    },
+    "kind=crystal,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_crystal_nub"
+    },
+    "kind=crystal,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_crystal_nub"
+    },
+    "kind=crystal,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_crystal_nub"
+    },
+    "kind=crystal,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_crystal_nub"
+    },
+    "kind=crystal,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_crystal_partial"
+    },
+    "kind=crystal,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_crystal_partial"
+    },
+    "kind=crystal,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_crystal_partial"
+    },
+    "kind=crystal,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_crystal_partial"
+    },
+    "kind=crystal,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_crystal_mature"
+    },
+    "kind=crystal,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_crystal_mature"
+    },
+    "kind=crystal,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_crystal_mature"
+    },
+    "kind=crystal,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_crystal_mature"
+    },
+    "kind=custom,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_custom_nub"
+    },
+    "kind=custom,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_custom_nub"
+    },
+    "kind=custom,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_custom_nub"
+    },
+    "kind=custom,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_custom_nub"
+    },
+    "kind=custom,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_custom_partial"
+    },
+    "kind=custom,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_custom_partial"
+    },
+    "kind=custom,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_custom_partial"
+    },
+    "kind=custom,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_custom_partial"
+    },
+    "kind=custom,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_custom_mature"
+    },
+    "kind=custom,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_custom_mature"
+    },
+    "kind=custom,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_custom_mature"
+    },
+    "kind=custom,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_custom_mature"
+    },
+    "kind=custom_crystal,stage=nub,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_custom_crystal_nub"
+    },
+    "kind=custom_crystal,stage=nub,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_custom_crystal_nub"
+    },
+    "kind=custom_crystal,stage=nub,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_custom_crystal_nub"
+    },
+    "kind=custom_crystal,stage=nub,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_custom_crystal_nub"
+    },
+    "kind=custom_crystal,stage=partial,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_custom_crystal_partial"
+    },
+    "kind=custom_crystal,stage=partial,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_custom_crystal_partial"
+    },
+    "kind=custom_crystal,stage=partial,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_custom_crystal_partial"
+    },
+    "kind=custom_crystal,stage=partial,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_custom_crystal_partial"
+    },
+    "kind=custom_crystal,stage=mature,ready=false,lit=false": {
+      "model": "nodeores:block/cluster_custom_crystal_mature"
+    },
+    "kind=custom_crystal,stage=mature,ready=false,lit=true": {
+      "model": "nodeores:block/cluster_custom_crystal_mature"
+    },
+    "kind=custom_crystal,stage=mature,ready=true,lit=false": {
+      "model": "nodeores:block/cluster_custom_crystal_mature"
+    },
+    "kind=custom_crystal,stage=mature,ready=true,lit=true": {
+      "model": "nodeores:block/cluster_custom_crystal_mature"
+    }
+  }
+}
