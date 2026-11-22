@@ -12,11 +12,18 @@ public final class NodeShapes {
             boxes(new int[][] {{0, 0, 0, 16, 14, 16}, {0, 14, 0, 15, 16, 15}})
     };
 
-    private static final VoxelShape[] CLUSTER = new VoxelShape[] {
-            Block.box(6, 0, 6, 10, 4, 10),
-            Block.box(4, 0, 4, 12, 6, 12),
-            Block.box(2, 0, 2, 14, 8, 14)
+    private static final int[][][] ORE = {
+            {{6, 0, 6, 10, 4, 10}},
+            {{4, 0, 4, 12, 6, 12}},
+            {{2, 0, 2, 14, 8, 14}}
     };
+    private static final int[][][] CRYSTAL = {
+            {{7, 0, 7, 9, 7, 9}},
+            {{6, 0, 6, 10, 12, 10}},
+            {{5, 0, 5, 8, 14, 8}, {9, 0, 8, 12, 9, 11}, {7, 0, 10, 10, 11, 13}}
+    };
+    private static final VoxelShape[] ORE_SHAPE = shapes(ORE);
+    private static final VoxelShape[] CRYSTAL_SHAPE = shapes(CRYSTAL);
 
     private NodeShapes() {}
 
@@ -24,8 +31,22 @@ public final class NodeShapes {
         return BASE[corner.ordinal()];
     }
 
+    public static boolean crystalShape(NodeKind kind) {
+        return kind == NodeKind.CRYSTAL || kind == NodeKind.CUSTOM_CRYSTAL;
+    }
+
+    public static int[][] clusterBoxes(NodeKind kind, NodeStage stage) {
+        return (crystalShape(kind) ? CRYSTAL : ORE)[stage.ordinal()];
+    }
+
     public static VoxelShape cluster(NodeKind kind, NodeStage stage) {
-        return CLUSTER[stage.ordinal()];
+        return (crystalShape(kind) ? CRYSTAL_SHAPE : ORE_SHAPE)[stage.ordinal()];
+    }
+
+    private static VoxelShape[] shapes(int[][][] boxes) {
+        VoxelShape[] out = new VoxelShape[boxes.length];
+        for (int i = 0; i < boxes.length; i++) out[i] = boxes(boxes[i]);
+        return out;
     }
 
     private static VoxelShape boxes(int[][] coords) {

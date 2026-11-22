@@ -6,6 +6,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 //?} else {
 /*import net.minecraft.nbt.CompoundTag;
 *///?}
+import com.workshopcraft.nodeores.logic.Kinds;
+import com.workshopcraft.nodeores.logic.OreLook;
 
 public final class NodeIo {
     private NodeIo() {}
@@ -20,6 +22,17 @@ public final class NodeIo {
         public int wait;
         public boolean anchor;
         public String ore = "";
+        public String kind = "";
+        public String texture = "";
+        public int tint = -1;
+
+        public OreLook look() {
+            String id = ore == null ? "" : ore;
+            String stored = kind == null ? "" : kind;
+            String visual = stored.isBlank() ? Kinds.ofBlockId(id) : stored;
+            String sprite = texture == null ? "" : texture;
+            return new OreLook(id, visual, sprite, tint, 1, id);
+        }
     }
 
     //? if >=1.21.6 {
@@ -33,6 +46,9 @@ public final class NodeIo {
         data.wait = in.getIntOr("wait", 0);
         data.anchor = in.getBooleanOr("anchor", false);
         data.ore = in.getStringOr("ore", "");
+        data.kind = in.getStringOr("kind", "");
+        data.texture = in.getStringOr("texture", "");
+        data.tint = in.getIntOr("tint", -1);
     }
 
     public static void write(Data data, ValueOutput out) {
@@ -45,6 +61,9 @@ public final class NodeIo {
         out.putInt("wait", data.wait);
         out.putBoolean("anchor", data.anchor);
         out.putString("ore", data.ore == null ? "" : data.ore);
+        out.putString("kind", data.kind == null ? "" : data.kind);
+        out.putString("texture", data.texture == null ? "" : data.texture);
+        out.putInt("tint", data.tint);
     }
     //?} else {
     /*public static void read(Data data, CompoundTag in) {
@@ -57,6 +76,9 @@ public final class NodeIo {
         data.wait = in.getInt("wait");
         data.anchor = in.getBoolean("anchor");
         data.ore = in.getString("ore");
+        data.kind = in.getString("kind");
+        data.texture = in.getString("texture");
+        data.tint = in.contains("tint") ? in.getInt("tint") : -1;
     }
 
     public static void write(Data data, CompoundTag out) {
@@ -69,6 +91,9 @@ public final class NodeIo {
         out.putInt("wait", data.wait);
         out.putBoolean("anchor", data.anchor);
         out.putString("ore", data.ore == null ? "" : data.ore);
+        out.putString("kind", data.kind == null ? "" : data.kind);
+        out.putString("texture", data.texture == null ? "" : data.texture);
+        out.putInt("tint", data.tint);
     }
     *///?}
 }

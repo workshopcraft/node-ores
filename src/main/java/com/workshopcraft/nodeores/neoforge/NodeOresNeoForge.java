@@ -24,5 +24,12 @@ public final class NodeOresNeoForge {
             *///?}
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> NodeCommands.register(event.getDispatcher()));
+        //? if >=26.1 {
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) {
+        //?} else {
+        /*if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+        *///?}
+            modBus.addListener(NodeOresNeoForgeClient::register);
+        }
     }
 }

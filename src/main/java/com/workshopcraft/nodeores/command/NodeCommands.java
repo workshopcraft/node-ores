@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.workshopcraft.nodeores.NodeOres;
 import com.workshopcraft.nodeores.logic.NodeSettings;
+import com.workshopcraft.nodeores.logic.OreLook;
 import com.workshopcraft.nodeores.logic.OreTypes;
 import com.workshopcraft.nodeores.node.NodeBaseBlockEntity;
 import com.workshopcraft.nodeores.node.NodeClusterBlock;
@@ -23,6 +24,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -35,7 +37,7 @@ public final class NodeCommands {
                 .then(Commands.literal("place")
                         .executes(ctx -> place(ctx, null))
                         .then(Commands.argument("ore", StringArgumentType.greedyString())
-                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(OreTypes.suggestions(NodeSettings.get().ores), builder))
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(suggestions(), builder))
                                 .executes(ctx -> place(ctx, StringArgumentType.getString(ctx, "ore")))))
                 .then(Commands.literal("grow").executes(NodeCommands::grow))
                 .then(Commands.literal("inspect").executes(NodeCommands::inspect))
@@ -109,12 +111,12 @@ public final class NodeCommands {
                 BlockPos anchor = base.anchorPos();
                 long key = anchor.asLong();
                 if (anchors.containsKey(key)) continue;
-                String ore = base.oreId();
-                if (level.getBlockEntity(anchor) instanceof NodeBaseBlockEntity anchorBe && !anchorBe.oreId().isEmpty()) {
-                    ore = anchorBe.oreId();
+                OreLook look = base.look();
+                if (level.getBlockEntity(anchor) instanceof NodeBaseBlockEntity anchorBe && anchorBe.look().present()) {
+                    look = anchorBe.look();
                 }
                 anchors.put(key, anchor);
-                ores.put(key, ore == null || ore.isEmpty() ? "none" : ore);
+                ores.put(key, describe(look));
             }
         }
         List<String> clusters = new ArrayList<>();
@@ -126,14 +128,14 @@ public final class NodeCommands {
                 var state = level.getBlockState(pos);
                 String stage = state.getBlock() instanceof NodeClusterBlock ? state.getValue(NodeClusterBlock.STAGE).getSerializedName() : "?";
                 boolean ready = state.getBlock() instanceof NodeClusterBlock && state.getValue(NodeClusterBlock.READY);
-                String ore = cluster.oreId();
+                OreLook look = cluster.look();
                 int ticks = cluster.ticks();
                 BlockPos anchor = cluster.anchorPos();
                 long key = anchor.asLong();
                 withClusters.add(key);
                 anchors.putIfAbsent(key, anchor);
-                ores.putIfAbsent(key, ore == null || ore.isEmpty() ? "none" : ore);
-                clusters.add("Cluster " + x + " " + y + " " + z + " ore=" + ore + " stage=" + stage + " ready=" + ready + " ticks=" + ticks);
+                ores.putIfAbsent(key, describe(look));
+                clusters.add("Cluster " + x + " " + y + " " + z + " ore=" + describe(look) + " stage=" + stage + " ready=" + ready + " ticks=" + ticks);
             }
         }
         if (anchors.isEmpty()) {
@@ -163,6 +165,22 @@ public final class NodeCommands {
         NodeSettings.reload();
         ctx.getSource().sendSuccess(() -> Component.literal("Reloaded config/nodeores.json"), true);
         return 1;
+    }
+
+    private static List<String> suggestions() {
+        List<String> tips = new ArrayList<>(OreTypes.suggestions(NodeSettings.get().specs()));
+        for (String extra : List.of("iron", "copper", "redstone", "lapis", "diamond", "emerald")) {
+            if (!tips.contains(extra)) tips.add(extra);
+        }
+        return tips;
+    }
+
+    private static String describe(OreLook look) {
+        if (look == null || !look.present()) return "none";
+        String text = look.blockId();
+        if (look.tint() >= 0) text += " tint=#" + String.format(Locale.ROOT, "%06X", look.tint());
+        if (!look.texture().isEmpty()) text += " texture=" + look.texture();
+        return text;
     }
 
     private static ServerPlayer player(CommandContext<CommandSourceStack> ctx) {

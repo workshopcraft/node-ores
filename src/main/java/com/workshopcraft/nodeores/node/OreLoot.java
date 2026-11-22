@@ -36,8 +36,12 @@ public final class OreLoot {
         return switch (state.getValue(NodeClusterBlock.KIND)) {
             case IRON -> "minecraft:iron_ore";
             case COPPER -> "minecraft:copper_ore";
+            case REDSTONE -> "minecraft:redstone_ore";
+            case LAPIS -> "minecraft:lapis_ore";
+            case DIAMOND -> "minecraft:diamond_ore";
+            case EMERALD -> "minecraft:emerald_ore";
             case CRYSTAL -> "minecraft:diamond_ore";
-            case ROCKY -> "minecraft:coal_ore";
+            case ROCKY, CUSTOM, CUSTOM_CRYSTAL -> "minecraft:coal_ore";
         };
     }
 }

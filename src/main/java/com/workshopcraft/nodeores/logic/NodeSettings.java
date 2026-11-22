@@ -2,7 +2,9 @@ package com.workshopcraft.nodeores.logic;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
 import com.workshopcraft.nodeores.NodeOres;
+import com.workshopcraft.nodeores.node.NodeLogic;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -20,7 +22,8 @@ public final class NodeSettings {
     private NodeSettings() {}
 
     public static final class Data {
-        public List<String> ores = new ArrayList<>(List.of("c:ores/iron", "c:ores/copper"));
+        public JsonElement ores = OreEntries.defaultJson();
+        private transient List<OreEntry> parsed = OreEntries.defaults();
         public int spawnIntervalSeconds = 600;
         public int growthSeconds = 600;
         public int clustersPerSpawnMin = 1;
@@ -31,14 +34,8 @@ public final class NodeSettings {
         public List<String> baseBonus = new ArrayList<>(List.of("minecraft:cobblestone|4"));
 
         public Data normalized() {
-            if (ores == null) ores = new ArrayList<>(List.of("c:ores/iron", "c:ores/copper"));
-            else {
-                List<String> cleaned = new ArrayList<>();
-                for (String ore : ores) {
-                    if (ore != null && !ore.isBlank()) cleaned.add(ore.trim());
-                }
-                ores = cleaned;
-            }
+            if (ores == null || ores.isJsonNull()) ores = OreEntries.defaultJson();
+            parsed = OreEntries.parse(ores);
             if (baseBonus == null) baseBonus = new ArrayList<>(List.of("minecraft:cobblestone|4"));
             else {
                 List<String> cleaned = new ArrayList<>();
@@ -66,6 +63,16 @@ public final class NodeSettings {
             if (baseHardness > MAX_BASE_HARDNESS) baseHardness = MAX_BASE_HARDNESS;
             return this;
         }
+
+        public List<OreEntry> entries() {
+            return parsed == null ? List.of() : parsed;
+        }
+
+        public List<String> specs() {
+            List<String> out = new ArrayList<>();
+            for (OreEntry entry : entries()) out.add(entry.spec());
+            return out;
+        }
     }
 
     public record Bonus(String itemId, int count) {}
@@ -86,12 +93,14 @@ public final class NodeSettings {
             if (Files.notExists(file)) {
                 current = new Data().normalized();
                 Files.writeString(file, GSON.toJson(current));
-                return;
+            } else {
+                current = parse(Files.readString(file));
             }
-            current = parse(Files.readString(file));
         } catch (IOException ex) {
             NodeOres.LOG.warn("Could not read config/nodeores.json, using defaults");
             current = new Data().normalized();
+        } finally {
+            NodeLogic.invalidateOreCache();
         }
     }
 

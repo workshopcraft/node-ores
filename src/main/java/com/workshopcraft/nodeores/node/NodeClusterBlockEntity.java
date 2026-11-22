@@ -2,6 +2,7 @@ package com.workshopcraft.nodeores.node;
 
 import com.workshopcraft.nodeores.logic.Growth;
 import com.workshopcraft.nodeores.logic.NodeSettings;
+import com.workshopcraft.nodeores.logic.OreLook;
 import com.workshopcraft.nodeores.registry.NodeContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -25,8 +26,12 @@ public class NodeClusterBlockEntity extends BlockEntity {
         super(NodeContent.CLUSTER_ENTITY, pos, state);
     }
 
-    public void init(String ore, BlockPos anchor) {
-        data.ore = ore == null ? "" : ore;
+    public void init(OreLook look, BlockPos anchor) {
+        OreLook stored = look == null ? OreLook.NONE : look;
+        data.ore = stored.blockId();
+        data.kind = stored.kind();
+        data.texture = stored.texture();
+        data.tint = stored.tint();
         data.ax = anchor.getX();
         data.ay = anchor.getY();
         data.az = anchor.getZ();
@@ -36,6 +41,18 @@ public class NodeClusterBlockEntity extends BlockEntity {
 
     public String oreId() {
         return data.ore == null ? "" : data.ore;
+    }
+
+    public String texture() {
+        return data.texture == null ? "" : data.texture;
+    }
+
+    public int tint() {
+        return data.tint;
+    }
+
+    public OreLook look() {
+        return data.look();
     }
 
     public int ticks() {

@@ -16,6 +16,9 @@
     "entrypoints": {
         "main": [
             "com.workshopcraft.nodeores.fabric.NodeOresFabric"
+        ],
+        "client": [
+            "com.workshopcraft.nodeores.fabric.NodeOresFabricClient"
         ]
     },
     "depends": {

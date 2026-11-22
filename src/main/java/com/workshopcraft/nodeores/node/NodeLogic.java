@@ -2,6 +2,10 @@ package com.workshopcraft.nodeores.node;
 
 import com.workshopcraft.nodeores.NodeOres;
 import com.workshopcraft.nodeores.logic.NodeSettings;
+import com.workshopcraft.nodeores.logic.OreEntries;
+import com.workshopcraft.nodeores.logic.OreEntry;
+import com.workshopcraft.nodeores.logic.OreLook;
+import com.workshopcraft.nodeores.logic.OreLooks;
 import com.workshopcraft.nodeores.logic.OreTypes;
 import com.workshopcraft.nodeores.registry.NodeContent;
 import net.minecraft.core.BlockPos;
@@ -23,6 +27,9 @@ import java.util.Set;
 
 public final class NodeLogic {
     private static final Set<Long> BUSY = new HashSet<>();
+    private static final Set<String> UNKNOWN = new HashSet<>();
+    private static List<OreLook> cache = List.of();
+    private static boolean cached;
     private static boolean warned;
 
     private NodeLogic() {}
@@ -32,29 +39,40 @@ public final class NodeLogic {
     }
 
     public static String place(LevelAccessor level, BlockPos origin, RandomSource random, int flags, boolean keepInChunk, String requested) {
-        String ore = selectOre(random, requested);
-        if (ore == null) return null;
+        OreLook look = selectOre(random, requested);
+        if (look == null) return null;
         int[][] signs = shuffledSigns(random);
         for (int[] sign : signs) {
             if (fits(level, origin, sign[0], sign[1], keepInChunk)) {
-                write(level, origin, sign[0], sign[1], random, flags, ore);
-                return ore;
+                write(level, origin, sign[0], sign[1], random, flags, look);
+                return look.blockId();
             }
         }
         return null;
     }
 
-    public static String selectOre(RandomSource random, String requested) {
-        List<String> resolved = resolvable(NodeSettings.get().ores);
+    public static void invalidateOreCache() {
+        cached = false;
+        cache = List.of();
+        UNKNOWN.clear();
+    }
+
+    public static OreLook selectOre(RandomSource random, String requested) {
+        List<OreLook> choices = options();
         if (requested == null || requested.isBlank()) {
-            if (resolved.isEmpty()) return "";
-            return resolved.get(random.nextInt(resolved.size()));
+            if (choices.isEmpty()) return OreLook.NONE;
+            int total = 0;
+            for (OreLook look : choices) total += look.weight();
+            if (total <= 0) return choices.get(0);
+            return OreEntries.pick(choices, random.nextInt(total));
         }
-        String matched = OreTypes.matchWord(resolved, requested);
+        OreLook matched = matchRequest(choices, requested);
         if (matched != null) return matched;
         String spec = OreTypes.explicitSpec(requested);
         if (spec == null) return null;
-        return OreBook.resolve(spec);
+        String id = OreBook.resolve(spec);
+        if (id == null) return null;
+        return OreLook.auto(id);
     }
 
     public static void destroy(Level level, NodeBaseBlockEntity any, boolean bonus) {
@@ -119,9 +137,9 @@ public final class NodeLogic {
             else if (above.isAir()) empty.add(spot.above());
         }
         int room = Math.min(empty.size(), Math.max(0, NodeSettings.get().maxClusters - occupied));
-        String ore = lockedOre(level, anchor.anchorPos(), spots, level.getRandom());
-        for (int i = 0; i < room && !ore.isEmpty(); i++) {
-            placeCluster(level, empty.get(i), ore, anchor.anchorPos());
+        OreLook look = lockedOre(level, anchor.anchorPos(), spots, level.getRandom());
+        for (int i = 0; i < room && look.present(); i++) {
+            placeCluster(level, empty.get(i), look, anchor.anchorPos());
         }
         int total = NodeSettings.get().growthSeconds * 20;
         for (BlockPos spot : spots) {
@@ -165,8 +183,8 @@ public final class NodeLogic {
         int want = max > min ? min + random.nextInt(max - min + 1) : min;
         int count = Math.min(room, want);
         if (count <= 0) return;
-        String ore = lockedOre(level, anchor, spots, random);
-        if (ore.isEmpty()) {
+        OreLook look = lockedOre(level, anchor, spots, random);
+        if (!look.present()) {
             if (!warned) {
                 warned = true;
                 NodeOres.LOG.warn("None of the configured ores resolved to a block. Edit config/nodeores.json");
@@ -175,21 +193,22 @@ public final class NodeLogic {
         }
         for (int i = 0; i < count; i++) {
             BlockPos up = empty.remove(random.nextInt(empty.size()));
-            placeCluster(level, up, ore, anchor);
+            placeCluster(level, up, look, anchor);
         }
     }
 
-    private static String lockedOre(Level level, BlockPos anchor, BlockPos[] spots, RandomSource random) {
-        String ore = readOre(level, anchor);
-        if (live(ore)) return ore;
+    private static OreLook lockedOre(Level level, BlockPos anchor, BlockPos[] spots, RandomSource random) {
+        OreLook look = readLook(level, anchor);
+        if (live(look.blockId())) return look;
         for (BlockPos spot : spots) {
             if (level.getBlockEntity(spot.above()) instanceof NodeClusterBlockEntity cluster && live(cluster.oreId())) {
-                remember(level, spots, cluster.oreId());
-                return cluster.oreId();
+                OreLook migrated = cluster.look();
+                remember(level, spots, migrated);
+                return migrated;
             }
         }
-        String picked = selectOre(random, null);
-        if (!live(picked)) return "";
+        OreLook picked = selectOre(random, null);
+        if (picked == null || !live(picked.blockId())) return OreLook.NONE;
         remember(level, spots, picked);
         return picked;
     }
@@ -198,38 +217,71 @@ public final class NodeLogic {
         return ore != null && !ore.isEmpty() && NodeOres.block(NodeOres.parse(ore)) != null;
     }
 
-    private static String readOre(Level level, BlockPos anchor) {
-        if (level.getBlockEntity(anchor) instanceof NodeBaseBlockEntity be) return be.oreId();
-        return "";
+    private static OreLook readLook(Level level, BlockPos anchor) {
+        if (level.getBlockEntity(anchor) instanceof NodeBaseBlockEntity be) return be.look();
+        return OreLook.NONE;
     }
 
-    private static void remember(Level level, BlockPos[] spots, String ore) {
+    private static void remember(Level level, BlockPos[] spots, OreLook look) {
         for (BlockPos spot : spots) {
-            if (level.getBlockEntity(spot) instanceof NodeBaseBlockEntity be) be.setOreId(ore);
+            if (level.getBlockEntity(spot) instanceof NodeBaseBlockEntity be) be.setLook(look);
         }
     }
 
-    private static void placeCluster(Level level, BlockPos pos, String oreId, BlockPos anchor) {
-        NodeKind kind = NodeKind.fromBlockId(oreId);
+    private static void placeCluster(Level level, BlockPos pos, OreLook look, BlockPos anchor) {
+        NodeKind kind = NodeKind.byName(look.kind());
         BlockState state = NodeContent.CLUSTER.defaultBlockState()
                 .setValue(NodeClusterBlock.KIND, kind)
                 .setValue(NodeClusterBlock.STAGE, NodeStage.NUB)
-                .setValue(NodeClusterBlock.READY, false);
+                .setValue(NodeClusterBlock.READY, false)
+                .setValue(NodeClusterBlock.LIT, false);
         level.setBlock(pos, state, Block.UPDATE_ALL);
-        if (level.getBlockEntity(pos) instanceof NodeClusterBlockEntity cluster) cluster.init(oreId, anchor);
+        if (level.getBlockEntity(pos) instanceof NodeClusterBlockEntity cluster) cluster.init(look, anchor);
     }
 
-    private static List<String> resolvable(List<String> ores) {
-        List<String> out = new ArrayList<>();
-        if (ores == null) return out;
-        for (String spec : ores) {
-            String id = OreBook.resolve(spec);
-            if (id != null && !out.contains(id)) out.add(id);
+    private static List<OreLook> options() {
+        if (cached) return cache;
+        List<OreLook> built = new ArrayList<>();
+        List<OreEntry> entries = NodeSettings.get().entries();
+        if (entries != null) {
+            for (OreEntry entry : entries) {
+                String id = OreBook.resolve(entry.spec());
+                if (id == null) {
+                    if (UNKNOWN.add(entry.spec())) {
+                        NodeOres.LOG.warn("Skipping ore '{}' because it is not a block", entry.spec());
+                    }
+                    continue;
+                }
+                String texture = entry.texture() == null ? "" : entry.texture();
+                int tint = entry.tint() == null ? -1 : entry.tint();
+                String kind = OreLooks.kind(id, entry.shape(), entry.texture(), entry.tint());
+                built.add(new OreLook(id, kind, texture, tint, entry.weight(), entry.spec()));
+            }
         }
-        return out;
+        cache = List.copyOf(built);
+        cached = true;
+        return cache;
     }
 
-    private static void write(LevelAccessor level, BlockPos origin, int ox, int oz, RandomSource random, int flags, String ore) {
+    private static OreLook matchRequest(List<OreLook> choices, String requested) {
+        String trimmed = requested.trim();
+        List<String> ids = new ArrayList<>();
+        for (OreLook look : choices) ids.add(look.blockId());
+        String word = OreTypes.matchWord(ids, trimmed);
+        if (word != null) {
+            for (OreLook look : choices) {
+                if (word.equals(look.blockId())) return look;
+            }
+        }
+        String spec = OreTypes.explicitSpec(trimmed);
+        for (OreLook look : choices) {
+            if (trimmed.equalsIgnoreCase(look.spec()) || trimmed.equalsIgnoreCase(look.blockId())) return look;
+            if (spec != null && spec.equalsIgnoreCase(look.spec())) return look;
+        }
+        return null;
+    }
+
+    private static void write(LevelAccessor level, BlockPos origin, int ox, int oz, RandomSource random, int flags, OreLook look) {
         BlockPos[] spots = footprint(origin, ox, oz);
         int minX = spots[0].getX();
         int minZ = spots[0].getZ();
@@ -244,7 +296,7 @@ public final class NodeLogic {
             BlockState state = NodeContent.BASE.defaultBlockState().setValue(NodeBaseBlock.CORNER, corner);
             level.setBlock(spot, state, flags);
             if (level.getBlockEntity(spot) instanceof NodeBaseBlockEntity be) {
-                be.configure(origin, ox, oz, spot.equals(origin), wait, ore);
+                be.configure(origin, ox, oz, spot.equals(origin), wait, look);
             }
         }
     }

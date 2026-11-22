@@ -1,5 +1,6 @@
 package com.workshopcraft.nodeores.node;
 
+import com.workshopcraft.nodeores.logic.OreLook;
 import com.workshopcraft.nodeores.registry.NodeContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -21,7 +22,7 @@ public class NodeBaseBlockEntity extends BlockEntity {
         super(NodeContent.BASE_ENTITY, pos, state);
     }
 
-    public void configure(BlockPos anchor, int ox, int oz, boolean anchorFlag, int wait, String ore) {
+    public void configure(BlockPos anchor, int ox, int oz, boolean anchorFlag, int wait, OreLook look) {
         data.ax = anchor.getX();
         data.ay = anchor.getY();
         data.az = anchor.getZ();
@@ -29,7 +30,7 @@ public class NodeBaseBlockEntity extends BlockEntity {
         data.oz = oz == 0 ? 1 : Integer.signum(oz);
         data.anchor = anchorFlag;
         data.wait = wait;
-        data.ore = ore == null ? "" : ore;
+        apply(look);
         sync();
     }
 
@@ -37,9 +38,21 @@ public class NodeBaseBlockEntity extends BlockEntity {
         return data.ore == null ? "" : data.ore;
     }
 
-    public void setOreId(String ore) {
-        data.ore = ore == null ? "" : ore;
+    public OreLook look() {
+        return data.look();
+    }
+
+    public void setLook(OreLook look) {
+        apply(look);
         sync();
+    }
+
+    private void apply(OreLook look) {
+        OreLook stored = look == null ? OreLook.NONE : look;
+        data.ore = stored.blockId();
+        data.kind = stored.kind();
+        data.texture = stored.texture();
+        data.tint = stored.tint();
     }
 
     public BlockPos anchorPos() {

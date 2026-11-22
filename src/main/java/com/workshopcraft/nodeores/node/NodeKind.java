@@ -6,8 +6,14 @@ import net.minecraft.util.StringRepresentable;
 public enum NodeKind implements StringRepresentable {
     IRON("iron"),
     COPPER("copper"),
+    REDSTONE("redstone"),
+    LAPIS("lapis"),
+    DIAMOND("diamond"),
+    EMERALD("emerald"),
     ROCKY("rocky"),
-    CRYSTAL("crystal");
+    CRYSTAL("crystal"),
+    CUSTOM("custom"),
+    CUSTOM_CRYSTAL("custom_crystal");
 
     private final String name;
 

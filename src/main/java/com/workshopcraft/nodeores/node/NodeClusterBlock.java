@@ -4,12 +4,16 @@ import com.mojang.serialization.MapCodec;
 import com.workshopcraft.nodeores.registry.NodeContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -24,12 +28,17 @@ public class NodeClusterBlock extends BaseEntityBlock {
     public static final EnumProperty<NodeKind> KIND = EnumProperty.create("kind", NodeKind.class);
     public static final EnumProperty<NodeStage> STAGE = EnumProperty.create("stage", NodeStage.class);
     public static final BooleanProperty READY = BooleanProperty.create("ready");
+    public static final BooleanProperty LIT = BooleanProperty.create("lit");
     //? if >=1.20.5 && <26.3
     public static final MapCodec<NodeClusterBlock> CODEC = simpleCodec(NodeClusterBlock::new);
 
     public NodeClusterBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(KIND, NodeKind.ROCKY).setValue(STAGE, NodeStage.NUB).setValue(READY, false));
+        registerDefaultState(stateDefinition.any()
+                .setValue(KIND, NodeKind.ROCKY)
+                .setValue(STAGE, NodeStage.NUB)
+                .setValue(READY, false)
+                .setValue(LIT, false));
     }
 
     //? if >=1.20.5 && <26.3 {
@@ -39,16 +48,44 @@ public class NodeClusterBlock extends BaseEntityBlock {
     }
     //?}
 
-    //? if <1.21.2 {
-    /*@Override
-    public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
-        return net.minecraft.world.level.block.RenderShape.MODEL;
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        NodeKind kind = state.getValue(KIND);
+        if (kind == NodeKind.CUSTOM || kind == NodeKind.CUSTOM_CRYSTAL) {
+            //? if >=26.1 {
+            return RenderShape.INVISIBLE;
+            //?} else {
+            /*return RenderShape.ENTITYBLOCK_ANIMATED;
+            *///?}
+        }
+        return RenderShape.MODEL;
     }
-    *///?}
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(KIND, STAGE, READY);
+        builder.add(KIND, STAGE, READY, LIT);
+    }
+
+    @Override
+    public void attack(BlockState state, Level level, BlockPos pos, Player player) {
+        spark(level, pos, state);
+    }
+
+    @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        spark(level, pos, state);
+    }
+
+    @Override
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(LIT)) level.setBlock(pos, state.setValue(LIT, false), Block.UPDATE_ALL);
+    }
+
+    private static void spark(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide() || state.getValue(LIT)) return;
+        if (!state.getValue(READY) || state.getValue(KIND) != NodeKind.REDSTONE) return;
+        level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_ALL);
+        level.scheduleTick(pos, state.getBlock(), 80);
     }
 
     @Override

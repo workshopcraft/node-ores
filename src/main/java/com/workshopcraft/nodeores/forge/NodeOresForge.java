@@ -22,5 +22,8 @@ public final class NodeOresForge {
             event.register(Registries.FEATURE, helper -> NodeContent.registerFeatures(helper::register));
         });
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> NodeCommands.register(event.getDispatcher()));
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+            modBus.addListener(NodeOresForgeClient::register);
+        }
     }
 }

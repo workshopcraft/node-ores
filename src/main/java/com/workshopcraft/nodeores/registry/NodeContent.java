@@ -45,6 +45,7 @@ public final class NodeContent {
         BlockBehaviour.Properties cluster = BlockBehaviour.Properties.of()
                 .mapColor(MapColor.STONE)
                 .strength(3.0F, 3.0F)
+                .lightLevel(state -> state.getValue(NodeClusterBlock.LIT) ? 9 : 0)
                 .sound(SoundType.STONE)
                 .noOcclusion();
         //? if >=26.3 {
